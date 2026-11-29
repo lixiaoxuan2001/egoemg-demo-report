@@ -1,0 +1,207 @@
+{
+  "created_at_utc": "2026-11-29T14:39:27.043015+00:00",
+  "hand": "left",
+  "model": "EgoEMG EMGFormer-S",
+  "official_commit": "6b6e4172b7141d78eda9983a919e6dcbf3a754df",
+  "checkpoint_file": "emgformer_s.ckpt",
+  "checkpoint_sha256": "71df50bb8373b38e43325c3ab21d4f96e13a6a4c2b4d7d6e1080bb51d72fee39",
+  "input_npz_sha256": "44070efe8ca32d98288135be1f7a98e11b6b1972c33e895c57ba128ce4c8a396",
+  "script_sha256": "1d4aeed53273327faa8778b2cbe00aaa5468f6e5ed70a3dee7cc2e0437fc0ef2",
+  "sources": [
+    {
+      "name": "左1正紧WL-EMG 20261127 200016.mat",
+      "sha256": "cc01a2963647738de6f66521d2dc28595b586c49ec857b997ea41075f70b0e86",
+      "samples": 20175
+    }
+  ],
+  "fs_hz": 2000,
+  "samples": 20175,
+  "duration_s": 10.0875,
+  "window_samples": 8000,
+  "window_starts": [
+    0,
+    7490,
+    12175
+  ],
+  "left_context": 510,
+  "right_context": 0,
+  "native_output_shape": [
+    3,
+    22,
+    150
+  ],
+  "alignment": "Official linear interpolate, align_corners=False, then mean of overlapping valid windows",
+  "native_token_time_mapping": "Each token j has align_corners=False bin center left_context + (j+0.5)*valid_length/token_count - 0.5 within its window; endpoints clamp during interpolation. This is label alignment, not causal availability.",
+  "valid_samples": 19665,
+  "missing_initial_s": 0.255,
+  "maximum_coverage": 2,
+  "joint_names": [
+    "THUMB_CMC_FE",
+    "THUMB_CMC_AA",
+    "THUMB_MCP_FE",
+    "THUMB_IP_FE",
+    "INDEX_MCP_AA",
+    "INDEX_MCP_FE",
+    "INDEX_PIP_FE",
+    "INDEX_DIP_FE",
+    "MIDDLE_MCP_AA",
+    "MIDDLE_MCP_FE",
+    "MIDDLE_PIP_FE",
+    "MIDDLE_DIP_FE",
+    "RING_MCP_AA",
+    "RING_MCP_FE",
+    "RING_PIP_FE",
+    "RING_DIP_FE",
+    "PINKY_MCP_AA",
+    "PINKY_MCP_FE",
+    "PINKY_PIP_FE",
+    "PINKY_DIP_FE",
+    "WRIST_FE",
+    "WRIST_DEVIATION"
+  ],
+  "window_transitions": [
+    {
+      "sample": 8000,
+      "time_s": 4.0,
+      "max_angle_jump_deg": 8.263081550598145
+    },
+    {
+      "sample": 12685,
+      "time_s": 6.3425,
+      "max_angle_jump_deg": 3.265583038330078
+    },
+    {
+      "sample": 15490,
+      "time_s": 7.745,
+      "max_angle_jump_deg": 5.105070114135742
+    }
+  ],
+  "video": {
+    "fps": 30,
+    "frames": 303,
+    "duration_s": 10.1,
+    "frame_sampling": "floor(frame_time_s * 2000)",
+    "coordinate_system": "canonical left UmeTrack, mm, identity global wrist transform"
+  },
+  "software": {
+    "torch": "2.2.2",
+    "numpy": "1.26.4",
+    "cuda": "11.8"
+  },
+  "device": "NVIDIA RPBZZZ6",
+  "checks": {
+    "strict_checkpoint_restore": true,
+    "normalization_consistent": true,
+    "repeat_inference_consistent": true,
+    "neutral_fk_matches_rest": true,
+    "finite_valid_predictions": true,
+    "complete_valid_coverage_after_context": true
+  },
+  "normalization_abs_z_gt_5_fraction": [
+    0.6435192069392813,
+    0.8440644361833953,
+    0.18458488228004957,
+    0.08267657992565056,
+    0.16649318463444857,
+    0.15370508054522924,
+    0.17110285006195786,
+    0.14820322180916976
+  ],
+  "angle_range_deg": {
+    "THUMB_CMC_FE": [
+      -19.00433349609375,
+      -9.920702934265137
+    ],
+    "THUMB_CMC_AA": [
+      -10.37889575958252,
+      14.84991455078125
+    ],
+    "THUMB_MCP_FE": [
+      38.000160217285156,
+      56.305816650390625
+    ],
+    "THUMB_IP_FE": [
+      -3.9600584506988525,
+      2.6632368564605713
+    ],
+    "INDEX_MCP_AA": [
+      -9.895553588867188,
+      -5.122247219085693
+    ],
+    "INDEX_MCP_FE": [
+      -9.766979217529297,
+      5.383988380432129
+    ],
+    "INDEX_PIP_FE": [
+      16.36618995666504,
+      48.41756057739258
+    ],
+    "INDEX_DIP_FE": [
+      7.055322170257568,
+      13.008407592773438
+    ],
+    "MIDDLE_MCP_AA": [
+      -19.04193115234375,
+      -13.50448226928711
+    ],
+    "MIDDLE_MCP_FE": [
+      7.992712497711182,
+      30.180452346801758
+    ],
+    "MIDDLE_PIP_FE": [
+      7.963919162750244,
+      33.69620132446289
+    ],
+    "MIDDLE_DIP_FE": [
+      6.169693946838379,
+      11.98786449432373
+    ],
+    "RING_MCP_AA": [
+      -13.327998161315918,
+      -9.963799476623535
+    ],
+    "RING_MCP_FE": [
+      12.456293106079102,
+      38.09379577636719
+    ],
+    "RING_PIP_FE": [
+      3.2951815128326416,
+      22.426326751708984
+    ],
+    "RING_DIP_FE": [
+      1.6744078397750854,
+      7.702205181121826
+    ],
+    "PINKY_MCP_AA": [
+      -21.084314346313477,
+      -13.10582447052002
+    ],
+    "PINKY_MCP_FE": [
+      10.734702110290527,
+      40.13838577270508
+    ],
+    "PINKY_PIP_FE": [
+      5.335310459136963,
+      17.098934173583984
+    ],
+    "PINKY_DIP_FE": [
+      2.8156654834747314,
+      7.295353889465332
+    ],
+    "WRIST_FE": [
+      -29.339284896850586,
+      11.746973991394043
+    ],
+    "WRIST_DEVIATION": [
+      -30.544048309326172,
+      -17.856216430664062
+    ]
+  },
+  "assumptions": {
+    "input_unit": "uV (unverified)",
+    "channel_mapping": "source columns 1..8 unchanged (unverified)",
+    "continuous_files": "assumed",
+    "preprocessing": "approximate paper-frequency recipe; saved input already appears filtered"
+  },
+  "interpretation": "Exploratory unlabeled predictions; no measured accuracy. No amplitude correction, clipping, or temporal smoothing. Noncausal offline inference."
+}
