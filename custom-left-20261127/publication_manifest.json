@@ -1,0 +1,799 @@
+{
+  "artifacts": [
+    {
+      "path": "README.md",
+      "bytes": 2985,
+      "sha256": "a5a94d0b3dade285810cfd1f419ffe8210370271f70b052e1e2bcd72443700cc"
+    },
+    {
+      "path": "assets/egoemg_emg_normalization_filtered.json",
+      "bytes": 1257,
+      "sha256": "eb8542c1f85ca8df7ef69273a8ad7597269e472edf1b52c7dbcf682f58461639"
+    },
+    {
+      "path": "clips/01-1-WL-EMG-20261127-200619/data/inference_manifest.json",
+      "bytes": 5772,
+      "sha256": "dc66a0106b6246951bf8ae35b7c81b100417a334b15833a5fc2e9545133a03a7"
+    },
+    {
+      "path": "clips/01-1-WL-EMG-20261127-200619/data/metrics.csv",
+      "bytes": 3462,
+      "sha256": "bb18ae92f64bd2913f82afe1877ca53f2e065450d53ac3d255d3034de5ec6232"
+    },
+    {
+      "path": "clips/01-1-WL-EMG-20261127-200619/data/predictions.csv.gz",
+      "bytes": 10853907,
+      "sha256": "8696be05c26d0218d1d7f04b6acc5399847320817be44a6cec9d375f75287cca"
+    },
+    {
+      "path": "clips/01-1-WL-EMG-20261127-200619/data/preprocessing_metadata.json",
+      "bytes": 5550,
+      "sha256": "83bc5e405d8c3e27b16a4dd836870f8e5b8a73c2ef56bee00402f0a920c91367"
+    },
+    {
+      "path": "clips/01-1-WL-EMG-20261127-200619/figures/filter_response.png",
+      "bytes": 122013,
+      "sha256": "9519b8ae88c6cea89b4bdde2ee35fbc226855de2eb56127522b2d51c10668a6d"
+    },
+    {
+      "path": "clips/01-1-WL-EMG-20261127-200619/figures/psd_comparison.png",
+      "bytes": 570956,
+      "sha256": "b3a2e7b6d62a93df216fce01fc5cb72d9538abea06eafc1f0f680798f9c718c4"
+    },
+    {
+      "path": "clips/01-1-WL-EMG-20261127-200619/figures/waveforms_full.png",
+      "bytes": 267056,
+      "sha256": "1e68d4c9d5003b9f13b4ab3804745849471ce08d692bfd05c0c69b9169f9eed5"
+    },
+    {
+      "path": "clips/01-1-WL-EMG-20261127-200619/figures/waveforms_zoom.png",
+      "bytes": 620322,
+      "sha256": "d040592f4beb8ade89cb70d2a93fb74eca871268d60bdd0dc01d7fd62834a79a"
+    },
+    {
+      "path": "clips/01-1-WL-EMG-20261127-200619/media/emgformer_emg_comparison.mp4",
+      "bytes": 1712546,
+      "sha256": "73ef393d22f8e8dd0cbd9c3ebe7f3480f7c1266c333dca365997380d6cacccd3"
+    },
+    {
+      "path": "clips/01-1-WL-EMG-20261127-200619/media/poster.jpg",
+      "bytes": 88469,
+      "sha256": "fb6e25ac5b0d26be3a62764db3fa16099616a4a51748d0fc91aab501faa02519"
+    },
+    {
+      "path": "clips/02-1-WL-EMG-20261127-200405/data/inference_manifest.json",
+      "bytes": 5773,
+      "sha256": "2a5f7ae1b62579739319119f71bb59a409a83d9759124ac08114d8c6322ab5b9"
+    },
+    {
+      "path": "clips/02-1-WL-EMG-20261127-200405/data/metrics.csv",
+      "bytes": 3434,
+      "sha256": "7fab1cb19b9ffb7dfedf006302242196561ef87f3cc0c6f5147e50d9c127421f"
+    },
+    {
+      "path": "clips/02-1-WL-EMG-20261127-200405/data/predictions.csv.gz",
+      "bytes": 11840138,
+      "sha256": "a01aa8cc2e5edebe641ad4711c52e881db03528fbf242b7ceb1847e523b2539a"
+    },
+    {
+      "path": "clips/02-1-WL-EMG-20261127-200405/data/preprocessing_metadata.json",
+      "bytes": 5574,
+      "sha256": "02d66d9e425299b4cc40627d55f1d5f0a1f8ff199c2f8644d343c81ec5803141"
+    },
+    {
+      "path": "clips/02-1-WL-EMG-20261127-200405/figures/filter_response.png",
+      "bytes": 122013,
+      "sha256": "9519b8ae88c6cea89b4bdde2ee35fbc226855de2eb56127522b2d51c10668a6d"
+    },
+    {
+      "path": "clips/02-1-WL-EMG-20261127-200405/figures/psd_comparison.png",
+      "bytes": 546358,
+      "sha256": "ca06ee521a1d3ca609a5731f8de65e3d9a4caba49556734b24d41e5bad739a63"
+    },
+    {
+      "path": "clips/02-1-WL-EMG-20261127-200405/figures/waveforms_full.png",
+      "bytes": 239866,
+      "sha256": "e6c0ee33fe5b9a5b4f590f14bb665ce39442735212be441674fdf632ce8280f5"
+    },
+    {
+      "path": "clips/02-1-WL-EMG-20261127-200405/figures/waveforms_zoom.png",
+      "bytes": 408928,
+      "sha256": "13e1d11f395dc622b84300de9715a8f06028fca35770160b5fe0c5d2076cb2f0"
+    },
+    {
+      "path": "clips/02-1-WL-EMG-20261127-200405/media/emgformer_emg_comparison.mp4",
+      "bytes": 1862442,
+      "sha256": "55a11de1d0f57a54a54c5624364f47e52a5669d389f492196cb5aaf4e41d5ad9"
+    },
+    {
+      "path": "clips/02-1-WL-EMG-20261127-200405/media/poster.jpg",
+      "bytes": 88633,
+      "sha256": "fdc6243ec33ce26b1b392483b515fde393e100c487344e3fbf2a15a7c89f599a"
+    },
+    {
+      "path": "clips/03-1-WL-EMG-20261127-200156/data/inference_manifest.json",
+      "bytes": 5667,
+      "sha256": "57ba879003f116d4549bfcc268b9c64b712d3299199f3b9fd30c8fe80b583b4f"
+    },
+    {
+      "path": "clips/03-1-WL-EMG-20261127-200156/data/metrics.csv",
+      "bytes": 3449,
+      "sha256": "7a97412bc236d2d643d5988aa067bc7e4e79ea1619e73c0f5a8cd0fa4a94ee10"
+    },
+    {
+      "path": "clips/03-1-WL-EMG-20261127-200156/data/predictions.csv.gz",
+      "bytes": 10034519,
+      "sha256": "ef5c40374a283f64cfe5f934e2aea6093022966e9cc0ee0a12826f215e148c99"
+    },
+    {
+      "path": "clips/03-1-WL-EMG-20261127-200156/data/preprocessing_metadata.json",
+      "bytes": 5551,
+      "sha256": "2551df1eb9cef0d4ba24a58762674762a5e9069b47abbefb2176f557f238afd2"
+    },
+    {
+      "path": "clips/03-1-WL-EMG-20261127-200156/figures/filter_response.png",
+      "bytes": 122013,
+      "sha256": "9519b8ae88c6cea89b4bdde2ee35fbc226855de2eb56127522b2d51c10668a6d"
+    },
+    {
+      "path": "clips/03-1-WL-EMG-20261127-200156/figures/psd_comparison.png",
+      "bytes": 523587,
+      "sha256": "a7a11b4e35c37ec891a9de181ba1d710aa6cacf26becdbfd45bcccf5b44c7ef3"
+    },
+    {
+      "path": "clips/03-1-WL-EMG-20261127-200156/figures/waveforms_full.png",
+      "bytes": 234842,
+      "sha256": "08fb4656c6fb7a3d338d72ce395a76f8c7862b5ab1ca986fbcec74e6f37516e2"
+    },
+    {
+      "path": "clips/03-1-WL-EMG-20261127-200156/figures/waveforms_zoom.png",
+      "bytes": 388044,
+      "sha256": "be116222f36f46df1dc91f10a0ccd1e89addbcf0010fcbbd56eb2a1b4dbbe5b2"
+    },
+    {
+      "path": "clips/03-1-WL-EMG-20261127-200156/media/emgformer_emg_comparison.mp4",
+      "bytes": 1564793,
+      "sha256": "0165120fe01a3939dc33ee4559bb5de4851acdbd86d9cb3dd28c095aadd8c1fc"
+    },
+    {
+      "path": "clips/03-1-WL-EMG-20261127-200156/media/poster.jpg",
+      "bytes": 85196,
+      "sha256": "30f6482fcb256811bba80974d3c704e840d6ff06f759d3eeeabe2cd49a533cad"
+    },
+    {
+      "path": "clips/04-1-WL-EMG-20261127-200006/data/inference_manifest.json",
+      "bytes": 5193,
+      "sha256": "efb83fdfa2ef9bda0572089426ab178fa263edc30cbb91c27656466110b23b97"
+    },
+    {
+      "path": "clips/04-1-WL-EMG-20261127-200006/data/metrics.csv",
+      "bytes": 3481,
+      "sha256": "7ed01b1779a16bae046402113e4e44efb0aa068906d1d2e17196cf7f3a3118ed"
+    },
+    {
+      "path": "clips/04-1-WL-EMG-20261127-200006/data/predictions.csv.gz",
+      "bytes": 3949282,
+      "sha256": "2131da696811de625a9326aceee5c8c11828eb53adadf46399b92ea34ac240be"
+    },
+    {
+      "path": "clips/04-1-WL-EMG-20261127-200006/data/preprocessing_metadata.json",
+      "bytes": 5447,
+      "sha256": "b4b9160563270563d6adc0223848c338609d8a546d397a95642b8b125a83e3e7"
+    },
+    {
+      "path": "clips/04-1-WL-EMG-20261127-200006/figures/filter_response.png",
+      "bytes": 122013,
+      "sha256": "9519b8ae88c6cea89b4bdde2ee35fbc226855de2eb56127522b2d51c10668a6d"
+    },
+    {
+      "path": "clips/04-1-WL-EMG-20261127-200006/figures/psd_comparison.png",
+      "bytes": 616838,
+      "sha256": "89feedaefbc9916637e92b6671379f04ec101104000d242d2d7c215bf67e41b0"
+    },
+    {
+      "path": "clips/04-1-WL-EMG-20261127-200006/figures/waveforms_full.png",
+      "bytes": 369027,
+      "sha256": "0971f8cc3af8d4c534b447794c574590397ce094374dcb681e2c321b2ff3882a"
+    },
+    {
+      "path": "clips/04-1-WL-EMG-20261127-200006/figures/waveforms_zoom.png",
+      "bytes": 973171,
+      "sha256": "a1ec9ceef012f1f31e942b31d3a9fe8cbdab7aa3a04db0e5762d2f605ad5e8ee"
+    },
+    {
+      "path": "clips/04-1-WL-EMG-20261127-200006/media/emgformer_emg_comparison.mp4",
+      "bytes": 1599840,
+      "sha256": "f0d07adb43f7cc395732c90e665b0b03f7a45bf9a5aade89e92fabf69fc3f60c"
+    },
+    {
+      "path": "clips/04-1-WL-EMG-20261127-200006/media/poster.jpg",
+      "bytes": 95724,
+      "sha256": "0004705f0d0c174a473fbf9eda085445ece748ccf98135ffc645c4362c841ae0"
+    },
+    {
+      "path": "clips/05-1-WL-EMG-20261127-200016/data/inference_manifest.json",
+      "bytes": 5193,
+      "sha256": "368a42a09b6d52a7c81fa6eadf37f9169260a025319a257c071ad0af08a0f69e"
+    },
+    {
+      "path": "clips/05-1-WL-EMG-20261127-200016/data/metrics.csv",
+      "bytes": 3488,
+      "sha256": "7cb1ad97f2a4cbfbbdf567528024f47e69341a62778a599d344b30b2ead86f60"
+    },
+    {
+      "path": "clips/05-1-WL-EMG-20261127-200016/data/predictions.csv.gz",
+      "bytes": 3949528,
+      "sha256": "37a00f2cc58f5a03d5e5ac5ee2d521356201c0bd660efcca934af53f4584121e"
+    },
+    {
+      "path": "clips/05-1-WL-EMG-20261127-200016/data/preprocessing_metadata.json",
+      "bytes": 5450,
+      "sha256": "5514c08a2b48900bab435a17277d80fd2e0ff259c305eb394110755f50811fdb"
+    },
+    {
+      "path": "clips/05-1-WL-EMG-20261127-200016/figures/filter_response.png",
+      "bytes": 122013,
+      "sha256": "9519b8ae88c6cea89b4bdde2ee35fbc226855de2eb56127522b2d51c10668a6d"
+    },
+    {
+      "path": "clips/05-1-WL-EMG-20261127-200016/figures/psd_comparison.png",
+      "bytes": 612901,
+      "sha256": "13d692c28a1290ba07f3232857574591e8b6753e3be0f707bf78596c9e5989ed"
+    },
+    {
+      "path": "clips/05-1-WL-EMG-20261127-200016/figures/waveforms_full.png",
+      "bytes": 373155,
+      "sha256": "96953c0eb5d59188563c8387d136580e8156dfabbde7a7673886a2b1f21eff1b"
+    },
+    {
+      "path": "clips/05-1-WL-EMG-20261127-200016/figures/waveforms_zoom.png",
+      "bytes": 863587,
+      "sha256": "8aaf6c1aecb061f42cc0b29a02e978aed512c671c5ff202c92689a440db4632e"
+    },
+    {
+      "path": "clips/05-1-WL-EMG-20261127-200016/media/emgformer_emg_comparison.mp4",
+      "bytes": 1633755,
+      "sha256": "b7c4abbfe0d80f31eeaaaeeac320f9e1b541d19093e986bbeb362064e7fcf9bd"
+    },
+    {
+      "path": "clips/05-1-WL-EMG-20261127-200016/media/poster.jpg",
+      "bytes": 98306,
+      "sha256": "9d9b8969c44c3b83111b6fd92a6e5a2ac8973f141bc62bcea856b287af242cd1"
+    },
+    {
+      "path": "clips/06-2-WL-EMG-20261127-201120/data/inference_manifest.json",
+      "bytes": 5771,
+      "sha256": "b697e635281ee644c9c513b321b1185c22cbf0b8d717df90ce86b4b9f51ef700"
+    },
+    {
+      "path": "clips/06-2-WL-EMG-20261127-201120/data/metrics.csv",
+      "bytes": 3463,
+      "sha256": "f4f29c9e6797d627738a163c787f4ec6a01ecf8e89571b65eb9f065a4a2f41b1"
+    },
+    {
+      "path": "clips/06-2-WL-EMG-20261127-201120/data/predictions.csv.gz",
+      "bytes": 10905560,
+      "sha256": "40db7f9055b8eec55012c6a17125493d33f6c9d97d4b94a2ed64a56f38801534"
+    },
+    {
+      "path": "clips/06-2-WL-EMG-20261127-201120/data/preprocessing_metadata.json",
+      "bytes": 5552,
+      "sha256": "9ecaa7498f5c4a257cc9e2457c9e7bcb20c47220eed7067a69c28eccd42c4c2e"
+    },
+    {
+      "path": "clips/06-2-WL-EMG-20261127-201120/figures/filter_response.png",
+      "bytes": 122013,
+      "sha256": "9519b8ae88c6cea89b4bdde2ee35fbc226855de2eb56127522b2d51c10668a6d"
+    },
+    {
+      "path": "clips/06-2-WL-EMG-20261127-201120/figures/psd_comparison.png",
+      "bytes": 544196,
+      "sha256": "a57864254674b3da4720ff2d34b131c1ae18caa33140dbd3e4c4f8c4213726f8"
+    },
+    {
+      "path": "clips/06-2-WL-EMG-20261127-201120/figures/waveforms_full.png",
+      "bytes": 239166,
+      "sha256": "a36345135600eb4ee22ef099ae27627af8cb13419333bdeb437c114b030977ba"
+    },
+    {
+      "path": "clips/06-2-WL-EMG-20261127-201120/figures/waveforms_zoom.png",
+      "bytes": 782099,
+      "sha256": "2013361acf9e0cecb8dbaf3a2930a5f1a34239e6a03ba86a9e1a76aa60f95fad"
+    },
+    {
+      "path": "clips/06-2-WL-EMG-20261127-201120/media/emgformer_emg_comparison.mp4",
+      "bytes": 2179323,
+      "sha256": "41df255e812961f07a6c0959d095c3e1dc1871cd3c521ed38e81e38dee2cee1c"
+    },
+    {
+      "path": "clips/06-2-WL-EMG-20261127-201120/media/poster.jpg",
+      "bytes": 88031,
+      "sha256": "d441bf6fb9f8b502a94c4ba1f2a0b0774920d81f08d5c55986888595529aabf0"
+    },
+    {
+      "path": "clips/07-2-WL-EMG-20261127-201130/data/inference_manifest.json",
+      "bytes": 5182,
+      "sha256": "1a4d5e0b0ee6e80a6b05130fd62220e974ec09103c7548b825edc74ca203288c"
+    },
+    {
+      "path": "clips/07-2-WL-EMG-20261127-201130/data/metrics.csv",
+      "bytes": 3447,
+      "sha256": "ed4fa3a79c1fafd97dd3152e3424575a0e173b6d985193b2899552a4148a6a56"
+    },
+    {
+      "path": "clips/07-2-WL-EMG-20261127-201130/data/predictions.csv.gz",
+      "bytes": 3998597,
+      "sha256": "96ad79b2660ca6aea7a756270b5b399849b64dd7d2dbc63463ac11d9ffdc3e48"
+    },
+    {
+      "path": "clips/07-2-WL-EMG-20261127-201130/data/preprocessing_metadata.json",
+      "bytes": 5447,
+      "sha256": "2e8de50706f1a98f4a0f8f4df6f38ed9b3a28bb28956ac81cbf3db99ca25d179"
+    },
+    {
+      "path": "clips/07-2-WL-EMG-20261127-201130/figures/filter_response.png",
+      "bytes": 122013,
+      "sha256": "9519b8ae88c6cea89b4bdde2ee35fbc226855de2eb56127522b2d51c10668a6d"
+    },
+    {
+      "path": "clips/07-2-WL-EMG-20261127-201130/figures/psd_comparison.png",
+      "bytes": 612649,
+      "sha256": "f2d2e7ea948e4fed48e025fa24b8e84c603b1b506c444c5909f4a5c51af4da13"
+    },
+    {
+      "path": "clips/07-2-WL-EMG-20261127-201130/figures/waveforms_full.png",
+      "bytes": 277159,
+      "sha256": "47d96a119e196604b57b1703c5dcfe654bac5d31c116a12c4d706206b105c69d"
+    },
+    {
+      "path": "clips/07-2-WL-EMG-20261127-201130/figures/waveforms_zoom.png",
+      "bytes": 541012,
+      "sha256": "85c3aebc18fbf52acfa297cedca496e79143bf21e80cc24c6081525f85a74891"
+    },
+    {
+      "path": "clips/07-2-WL-EMG-20261127-201130/media/emgformer_emg_comparison.mp4",
+      "bytes": 882415,
+      "sha256": "8f5a72d0882d5e49ba907518b33b67e303aa9ed557c3a4b9d491b54b096163d0"
+    },
+    {
+      "path": "clips/07-2-WL-EMG-20261127-201130/media/poster.jpg",
+      "bytes": 88918,
+      "sha256": "8833c0ca46a67eabbd0c4250d2fa56c42468254d8d81411ef47094a7fee15595"
+    },
+    {
+      "path": "clips/08-2-WL-EMG-20261127-201140/data/inference_manifest.json",
+      "bytes": 5181,
+      "sha256": "54111a4387546edfcec16f3ad30d0523dd6a181edeb490f240a12099e5c98868"
+    },
+    {
+      "path": "clips/08-2-WL-EMG-20261127-201140/data/metrics.csv",
+      "bytes": 3472,
+      "sha256": "851088e19affda5cdbff1b7180059fa53921236a89358ac6025be56f6409ee54"
+    },
+    {
+      "path": "clips/08-2-WL-EMG-20261127-201140/data/predictions.csv.gz",
+      "bytes": 3959002,
+      "sha256": "904dcb2ff962e700450e37d5487a9d6810263ba8475d55ba29187da2b28bca2a"
+    },
+    {
+      "path": "clips/08-2-WL-EMG-20261127-201140/data/preprocessing_metadata.json",
+      "bytes": 5446,
+      "sha256": "2ffd51d38c64111a99d003f1fa4bd174bab3554897f0ae1133e3a087045f4bbe"
+    },
+    {
+      "path": "clips/08-2-WL-EMG-20261127-201140/figures/filter_response.png",
+      "bytes": 122013,
+      "sha256": "9519b8ae88c6cea89b4bdde2ee35fbc226855de2eb56127522b2d51c10668a6d"
+    },
+    {
+      "path": "clips/08-2-WL-EMG-20261127-201140/figures/psd_comparison.png",
+      "bytes": 595483,
+      "sha256": "b9941fb93045f45498ef58ed03d51d6fe4145524a69e7bea54d75e70561f0e99"
+    },
+    {
+      "path": "clips/08-2-WL-EMG-20261127-201140/figures/waveforms_full.png",
+      "bytes": 265462,
+      "sha256": "c52047bab281d49d0fef15ec2da638f93edadeb5c0bc1b11309d3892effe3db8"
+    },
+    {
+      "path": "clips/08-2-WL-EMG-20261127-201140/figures/waveforms_zoom.png",
+      "bytes": 501832,
+      "sha256": "4ee06a43e3fd3b8ff0c7a259075f8c52ced104b509285384edfeca2c78f614c3"
+    },
+    {
+      "path": "clips/08-2-WL-EMG-20261127-201140/media/emgformer_emg_comparison.mp4",
+      "bytes": 777198,
+      "sha256": "f30fe1c90623e7926a19206f1e8239966867855f6e57bba49786be86bc209023"
+    },
+    {
+      "path": "clips/08-2-WL-EMG-20261127-201140/media/poster.jpg",
+      "bytes": 91141,
+      "sha256": "f10c755d967f9dd94b6f73f10bceb00550142be9cf39a3e72d65286b3e872f1f"
+    },
+    {
+      "path": "clips/09-2-WL-EMG-20261127-201150/data/inference_manifest.json",
+      "bytes": 5182,
+      "sha256": "45c2ff3c2a85c4d69aa445448929ed70717db62da41934059855a6dbf497e071"
+    },
+    {
+      "path": "clips/09-2-WL-EMG-20261127-201150/data/metrics.csv",
+      "bytes": 3466,
+      "sha256": "a7a9c949f42ab3daad3fd5825feca5e59de21c6c23b2070f0af8b6605ef58a2e"
+    },
+    {
+      "path": "clips/09-2-WL-EMG-20261127-201150/data/predictions.csv.gz",
+      "bytes": 3925314,
+      "sha256": "c070cd52effe339b55abe78e8e7dd0558a389ba78f9b1aa7c5706f8bf7545480"
+    },
+    {
+      "path": "clips/09-2-WL-EMG-20261127-201150/data/preprocessing_metadata.json",
+      "bytes": 5444,
+      "sha256": "39e493f3dd0901698494b6e4a7442b49903a12b2c2db68a250dc1b72e2cf1c6b"
+    },
+    {
+      "path": "clips/09-2-WL-EMG-20261127-201150/figures/filter_response.png",
+      "bytes": 122013,
+      "sha256": "9519b8ae88c6cea89b4bdde2ee35fbc226855de2eb56127522b2d51c10668a6d"
+    },
+    {
+      "path": "clips/09-2-WL-EMG-20261127-201150/figures/psd_comparison.png",
+      "bytes": 616179,
+      "sha256": "93ca88499066d4284c5edaa5828106c44a5d02104a726ec51fb569cbfce4b6b5"
+    },
+    {
+      "path": "clips/09-2-WL-EMG-20261127-201150/figures/waveforms_full.png",
+      "bytes": 271609,
+      "sha256": "9328045cf8ebe21cd8066b655a24438e822d4ef1ab18c3a60f5b75a788e02ae8"
+    },
+    {
+      "path": "clips/09-2-WL-EMG-20261127-201150/figures/waveforms_zoom.png",
+      "bytes": 638439,
+      "sha256": "a0face63d35dc654647f5d325dd6377b23f0c0e38efb2e2819f3b973b02af498"
+    },
+    {
+      "path": "clips/09-2-WL-EMG-20261127-201150/media/emgformer_emg_comparison.mp4",
+      "bytes": 844232,
+      "sha256": "7e0bdc35701c263a352b12e509b589442997a6640e02ca9b92165d37d4480e13"
+    },
+    {
+      "path": "clips/09-2-WL-EMG-20261127-201150/media/poster.jpg",
+      "bytes": 93154,
+      "sha256": "566f128043f991296fbdf92368b696c4c052bf8374052b8776226ac210f639ef"
+    },
+    {
+      "path": "clips/10-2-WL-EMG-20261127-201200/data/inference_manifest.json",
+      "bytes": 5188,
+      "sha256": "ee31d221f33870b6302d2fcef4d0360f39fefbb9538c6020484278ec4c0c7408"
+    },
+    {
+      "path": "clips/10-2-WL-EMG-20261127-201200/data/metrics.csv",
+      "bytes": 3469,
+      "sha256": "daaecf4c8f740797006307804ddc47fe833b87e38d2311a5c4587f70e130d788"
+    },
+    {
+      "path": "clips/10-2-WL-EMG-20261127-201200/data/predictions.csv.gz",
+      "bytes": 3958408,
+      "sha256": "536807e1cb97212d808c3d54a6c23e03162c097f92cf0df5ae9e4841a38fed06"
+    },
+    {
+      "path": "clips/10-2-WL-EMG-20261127-201200/data/preprocessing_metadata.json",
+      "bytes": 5446,
+      "sha256": "ad619e377c95fe82cbd5c9a3380edb4c713926000cffd0dafa2348c7cf4072ae"
+    },
+    {
+      "path": "clips/10-2-WL-EMG-20261127-201200/figures/filter_response.png",
+      "bytes": 122013,
+      "sha256": "9519b8ae88c6cea89b4bdde2ee35fbc226855de2eb56127522b2d51c10668a6d"
+    },
+    {
+      "path": "clips/10-2-WL-EMG-20261127-201200/figures/psd_comparison.png",
+      "bytes": 615808,
+      "sha256": "89bcd8ad7f76f07f0b2bbd7265eb89a7691f6507ed1f31901da2badacd63c79b"
+    },
+    {
+      "path": "clips/10-2-WL-EMG-20261127-201200/figures/waveforms_full.png",
+      "bytes": 284588,
+      "sha256": "070ba1f5e57e02a2d203016172168593039bb7e93f2aa42e5c683d8de0566559"
+    },
+    {
+      "path": "clips/10-2-WL-EMG-20261127-201200/figures/waveforms_zoom.png",
+      "bytes": 773403,
+      "sha256": "3a237993e35fea05f9b8e1ee70be229ecb150d814ffbe6e49e9016e24aee024d"
+    },
+    {
+      "path": "clips/10-2-WL-EMG-20261127-201200/media/emgformer_emg_comparison.mp4",
+      "bytes": 990313,
+      "sha256": "c85002751da14e5a397f8443c389a7999b28eb5e66f12dfc816477acc27428ce"
+    },
+    {
+      "path": "clips/10-2-WL-EMG-20261127-201200/media/poster.jpg",
+      "bytes": 92751,
+      "sha256": "f1350e1c8aaa0826f64c77d308774ac679a03b3136c18302b4f3c57cc615919b"
+    },
+    {
+      "path": "clips/11-2-WL-EMG-20261127-201210/data/inference_manifest.json",
+      "bytes": 5189,
+      "sha256": "61bf8077e8d4201915673d5a8a994ef19e02dde3fbeb7ce0fc63cade138e052d"
+    },
+    {
+      "path": "clips/11-2-WL-EMG-20261127-201210/data/metrics.csv",
+      "bytes": 3455,
+      "sha256": "2e784d385e79ecf5802f19efce9ef98feb936913f3de2c62255f5d04ee04513a"
+    },
+    {
+      "path": "clips/11-2-WL-EMG-20261127-201210/data/predictions.csv.gz",
+      "bytes": 3968040,
+      "sha256": "38ef45bbdfbc3028256af3b55a7c95b00d9bd70f9f9f6dd2c7b0263e08436c43"
+    },
+    {
+      "path": "clips/11-2-WL-EMG-20261127-201210/data/preprocessing_metadata.json",
+      "bytes": 5445,
+      "sha256": "2edd6e657bdce3e88d647d45d8d03e2f032441d58db466e3ce703c800c6cad7f"
+    },
+    {
+      "path": "clips/11-2-WL-EMG-20261127-201210/figures/filter_response.png",
+      "bytes": 122013,
+      "sha256": "9519b8ae88c6cea89b4bdde2ee35fbc226855de2eb56127522b2d51c10668a6d"
+    },
+    {
+      "path": "clips/11-2-WL-EMG-20261127-201210/figures/psd_comparison.png",
+      "bytes": 598248,
+      "sha256": "57f4574d366c5833a8aeb0980465adcf714ec878b92ccc3542351a78114663e8"
+    },
+    {
+      "path": "clips/11-2-WL-EMG-20261127-201210/figures/waveforms_full.png",
+      "bytes": 292709,
+      "sha256": "ce7892607b18bd70fb4e23f4637259c9d01653fb8e27e129a0eb91fe93e6cb87"
+    },
+    {
+      "path": "clips/11-2-WL-EMG-20261127-201210/figures/waveforms_zoom.png",
+      "bytes": 648209,
+      "sha256": "7324214d856cba9f1e0675efac649fa4ad41e150cddbeb924f02d9d8ff14c55d"
+    },
+    {
+      "path": "clips/11-2-WL-EMG-20261127-201210/media/emgformer_emg_comparison.mp4",
+      "bytes": 1017907,
+      "sha256": "6d7f0e8504f54bf3521e5f75c1c65ac9d263fdd480a0cab6658680cc85dfdf10"
+    },
+    {
+      "path": "clips/11-2-WL-EMG-20261127-201210/media/poster.jpg",
+      "bytes": 95618,
+      "sha256": "8f321c219c3ec19c388bcbf3d62774e32269a14a75cafd2694e78cf077faf33d"
+    },
+    {
+      "path": "clips/12-2-WL-EMG-20261127-201011/data/inference_manifest.json",
+      "bytes": 5538,
+      "sha256": "8cfa502f7e97ae2c0a1fa15e80106c9939c7acfdea35ae91084d7315002e380b"
+    },
+    {
+      "path": "clips/12-2-WL-EMG-20261127-201011/data/metrics.csv",
+      "bytes": 3458,
+      "sha256": "a15d4908d81cfce4e0c845d8944acb8f4b780afd5384c1529a2fa5fb080e000b"
+    },
+    {
+      "path": "clips/12-2-WL-EMG-20261127-201011/data/predictions.csv.gz",
+      "bytes": 8400188,
+      "sha256": "cb9ad20ae7c99d18e7c2c4545c25dfee6e0de343172b1f769889e72dd1ece8e2"
+    },
+    {
+      "path": "clips/12-2-WL-EMG-20261127-201011/data/preprocessing_metadata.json",
+      "bytes": 5521,
+      "sha256": "5b97e02a67b6d647b3a42f6eecc1ad883c62f9f40727fcb65997d27ebffb1456"
+    },
+    {
+      "path": "clips/12-2-WL-EMG-20261127-201011/figures/filter_response.png",
+      "bytes": 122013,
+      "sha256": "9519b8ae88c6cea89b4bdde2ee35fbc226855de2eb56127522b2d51c10668a6d"
+    },
+    {
+      "path": "clips/12-2-WL-EMG-20261127-201011/figures/psd_comparison.png",
+      "bytes": 542984,
+      "sha256": "c10ec338e4d67116e39cf73b2468bce8b195f1621d47c9d222ff33dbbeadac63"
+    },
+    {
+      "path": "clips/12-2-WL-EMG-20261127-201011/figures/waveforms_full.png",
+      "bytes": 226787,
+      "sha256": "14e18e566db58da43c0d8e04b30d48698d02fea4aaada0281c8107116b4617aa"
+    },
+    {
+      "path": "clips/12-2-WL-EMG-20261127-201011/figures/waveforms_zoom.png",
+      "bytes": 380527,
+      "sha256": "36a955c7c6fef2030641ba737233cb2002b9bd942b4a848d95ed4664a0aa91fa"
+    },
+    {
+      "path": "clips/12-2-WL-EMG-20261127-201011/media/emgformer_emg_comparison.mp4",
+      "bytes": 1290734,
+      "sha256": "b058a34288c695a36bdea855e2af8871c78ec7eb1dbcba5eaaf9df9b96e0de57"
+    },
+    {
+      "path": "clips/12-2-WL-EMG-20261127-201011/media/poster.jpg",
+      "bytes": 90603,
+      "sha256": "2cdda66d2919f4d8fe535d2429b56fef81991e319bcbc12c8902ec5e7acd50d1"
+    },
+    {
+      "path": "clips/13-2-WL-EMG-20261127-200843/data/inference_manifest.json",
+      "bytes": 5771,
+      "sha256": "fe4aae3d57e43c46df4d00686d69b08fd261da59f1f39afc8eeae20878971099"
+    },
+    {
+      "path": "clips/13-2-WL-EMG-20261127-200843/data/metrics.csv",
+      "bytes": 3459,
+      "sha256": "43700b6ac69c284d461ee1707d7ac044d4bf64a749579193c194adaab35e01b6"
+    },
+    {
+      "path": "clips/13-2-WL-EMG-20261127-200843/data/predictions.csv.gz",
+      "bytes": 11551272,
+      "sha256": "bf0be19e4bd6b1d0723ca4f551f76bc83db464b1dcc0fe29346d5cea2105655d"
+    },
+    {
+      "path": "clips/13-2-WL-EMG-20261127-200843/data/preprocessing_metadata.json",
+      "bytes": 5579,
+      "sha256": "396dd03395d67e19b6b02f6f0c3bbcb0b4d7612217e20854a45b8ac6c792f090"
+    },
+    {
+      "path": "clips/13-2-WL-EMG-20261127-200843/figures/filter_response.png",
+      "bytes": 122013,
+      "sha256": "9519b8ae88c6cea89b4bdde2ee35fbc226855de2eb56127522b2d51c10668a6d"
+    },
+    {
+      "path": "clips/13-2-WL-EMG-20261127-200843/figures/psd_comparison.png",
+      "bytes": 523101,
+      "sha256": "f3f7b5fa9c3d56c6fbd0817d005b43f1d7c095705095e2d97a8aaf20e88e9c34"
+    },
+    {
+      "path": "clips/13-2-WL-EMG-20261127-200843/figures/waveforms_full.png",
+      "bytes": 234096,
+      "sha256": "c19b072816cfbcea9548818e8bcba2bbd2ae4405e7fbf258bbb6ef967e3229e3"
+    },
+    {
+      "path": "clips/13-2-WL-EMG-20261127-200843/figures/waveforms_zoom.png",
+      "bytes": 514366,
+      "sha256": "924b705f29f602da49a02db355805cf676e07cf948f98a3cce815bf9a0d544c0"
+    },
+    {
+      "path": "clips/13-2-WL-EMG-20261127-200843/media/emgformer_emg_comparison.mp4",
+      "bytes": 1597411,
+      "sha256": "45b84361538e05fbdde845729c9a5a8622a79891709d96a86dc44d2c0e88d07b"
+    },
+    {
+      "path": "clips/13-2-WL-EMG-20261127-200843/media/poster.jpg",
+      "bytes": 86098,
+      "sha256": "468fd0c5539d76b4a695f07cd93eb03877074eff763f592881d326e351e97df2"
+    },
+    {
+      "path": "clips/14-2-WL-EMG-20261127-200853/data/inference_manifest.json",
+      "bytes": 5185,
+      "sha256": "ec100dd8c47cb2b6c92ccebca7e99ecdfab3662c39341d258bd13b42ce8ed37d"
+    },
+    {
+      "path": "clips/14-2-WL-EMG-20261127-200853/data/metrics.csv",
+      "bytes": 3452,
+      "sha256": "08567ebac34eea120d3b50905550ca87e8631dfc401a67c8ad3083640f0420dd"
+    },
+    {
+      "path": "clips/14-2-WL-EMG-20261127-200853/data/predictions.csv.gz",
+      "bytes": 3983276,
+      "sha256": "1cc34e0d7c59ce90ad12f6fc12ec4fff92a6074a4fa32e0726df2ca2af7328f4"
+    },
+    {
+      "path": "clips/14-2-WL-EMG-20261127-200853/data/preprocessing_metadata.json",
+      "bytes": 5440,
+      "sha256": "8f6610ee0c4691d1ebc8c4740d64a3bc788a07b6d4ece1262ad5b25952078522"
+    },
+    {
+      "path": "clips/14-2-WL-EMG-20261127-200853/figures/filter_response.png",
+      "bytes": 122013,
+      "sha256": "9519b8ae88c6cea89b4bdde2ee35fbc226855de2eb56127522b2d51c10668a6d"
+    },
+    {
+      "path": "clips/14-2-WL-EMG-20261127-200853/figures/psd_comparison.png",
+      "bytes": 601970,
+      "sha256": "339875b028d4172f3d0c529e8d42db1ffa621a9e7218004b445b6ebcf442ebff"
+    },
+    {
+      "path": "clips/14-2-WL-EMG-20261127-200853/figures/waveforms_full.png",
+      "bytes": 297635,
+      "sha256": "227215a4156b3dc59969c8c49da6cbb89b1e756729b3f90b02942d91af0630c0"
+    },
+    {
+      "path": "clips/14-2-WL-EMG-20261127-200853/figures/waveforms_zoom.png",
+      "bytes": 671261,
+      "sha256": "fedff61f283a1649504747f33fd571fa535aa70bf5273e6df323a33f96f9f886"
+    },
+    {
+      "path": "clips/14-2-WL-EMG-20261127-200853/media/emgformer_emg_comparison.mp4",
+      "bytes": 988630,
+      "sha256": "7e9a56de0a04f6c68569c9718d453333285453713ec685ee2ae54f2a46d0b983"
+    },
+    {
+      "path": "clips/14-2-WL-EMG-20261127-200853/media/poster.jpg",
+      "bytes": 89217,
+      "sha256": "4ca025b0e460a53235098d19a71157ba4581a13771e9090ec808a9c63ee20af7"
+    },
+    {
+      "path": "clips/15-2-WL-EMG-20261127-200745/data/inference_manifest.json",
+      "bytes": 5766,
+      "sha256": "0416d231680eb4ade10951cd1d33c0572e820edb5afb093f28f51b21c6e83dab"
+    },
+    {
+      "path": "clips/15-2-WL-EMG-20261127-200745/data/metrics.csv",
+      "bytes": 3457,
+      "sha256": "50be812aa83e29cee3c344267cc60871f2eb09c81308d1a6736be5691add6129"
+    },
+    {
+      "path": "clips/15-2-WL-EMG-20261127-200745/data/predictions.csv.gz",
+      "bytes": 10813565,
+      "sha256": "8450b59bb4e6bdf24ad4762f575594925661583bf997d04664db4d7cace615b6"
+    },
+    {
+      "path": "clips/15-2-WL-EMG-20261127-200745/data/preprocessing_metadata.json",
+      "bytes": 5550,
+      "sha256": "57d38f500b377981def079a336b04b6ff6f30bb606c47d30176baed032ef7a86"
+    },
+    {
+      "path": "clips/15-2-WL-EMG-20261127-200745/figures/filter_response.png",
+      "bytes": 122013,
+      "sha256": "9519b8ae88c6cea89b4bdde2ee35fbc226855de2eb56127522b2d51c10668a6d"
+    },
+    {
+      "path": "clips/15-2-WL-EMG-20261127-200745/figures/psd_comparison.png",
+      "bytes": 535285,
+      "sha256": "86908d1a74d8abeec2307ad081775fa18ff8b89d69544e7f4b3c7647e455ca71"
+    },
+    {
+      "path": "clips/15-2-WL-EMG-20261127-200745/figures/waveforms_full.png",
+      "bytes": 231258,
+      "sha256": "02c99d32a8c9bcd7b88721335febf6851da8a4cf11288526a5904e29dc5b9492"
+    },
+    {
+      "path": "clips/15-2-WL-EMG-20261127-200745/figures/waveforms_zoom.png",
+      "bytes": 370732,
+      "sha256": "122f28658f07cc59711efdddc3639ddf3ea0738e042b9cf2a6c9a17fc2d6b9be"
+    },
+    {
+      "path": "clips/15-2-WL-EMG-20261127-200745/media/emgformer_emg_comparison.mp4",
+      "bytes": 1783730,
+      "sha256": "95def93f746fcd634862bdc997072d78a80950f11dc1e02dda82c3845cd78b23"
+    },
+    {
+      "path": "clips/15-2-WL-EMG-20261127-200745/media/poster.jpg",
+      "bytes": 94213,
+      "sha256": "97fac747380057704aa56d77693261519328ab4fd25f261f928ffe55bc63c990"
+    },
+    {
+      "path": "index.html",
+      "bytes": 24390,
+      "sha256": "f2edf0ea89fd2d500fe02fb0409a2a3072c7e2931624a92e66721a3a66e050e5"
+    },
+    {
+      "path": "manifest.json",
+      "bytes": 17361,
+      "sha256": "98f52823f6f554e50c43a08678857aa7571bfb260482c3a24b4393f1863916fc"
+    },
+    {
+      "path": "scripts/infer_left_emg.py",
+      "bytes": 10726,
+      "sha256": "1d4aeed53273327faa8778b2cbe00aaa5468f6e5ed70a3dee7cc2e0437fc0ef2"
+    },
+    {
+      "path": "scripts/package_emg_batch.py",
+      "bytes": 13116,
+      "sha256": "37a0fd1b5219fee540a61d36a33910c976ebe69c36dabc997606e586595130cf"
+    },
+    {
+      "path": "scripts/preprocess_emg.py",
+      "bytes": 19181,
+      "sha256": "ef1275cf2545b8a83a6b7b90e3cefc49509e81291160ac6fb451cf103bace940"
+    },
+    {
+      "path": "scripts/render_emg_inference_video.py",
+      "bytes": 8810,
+      "sha256": "e791fde7f84e8b21d672a6c3e6f40a1a5dc7b0edcf26ca89db79bc84a6acc3ab"
+    },
+    {
+      "path": "scripts/run_left_emg_batch.py",
+      "bytes": 3184,
+      "sha256": "0a6b4f7c70b8ebd73f907d7399aa068d2d2a05b9c6a4290edaddab6eef59d7fd"
+    }
+  ]
+}

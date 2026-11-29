@@ -1,0 +1,478 @@
+{
+  "hand": "left",
+  "date": "2026-11-27",
+  "model": "EgoEMG EMGFormer-S",
+  "clips": [
+    {
+      "source_name": "左1正紧WL-EMG 20261127 200006.mat",
+      "clip_dir": "clips/04-1-WL-EMG-20261127-200006",
+      "samples": 20168,
+      "duration_s": 10.084,
+      "window_starts": [
+        0,
+        7490,
+        12168
+      ],
+      "valid_samples": 19658,
+      "normalization_abs_z_gt_5_fraction": [
+        0.504264180880603,
+        0.8432665608885362,
+        0.23383577945259817,
+        0.17264974216580722,
+        0.2493554145180484,
+        0.21177112257040856,
+        0.19516065053550177,
+        0.14518048393494645
+      ],
+      "video": "clips/04-1-WL-EMG-20261127-200006/media/emgformer_emg_comparison.mp4",
+      "preprocessing_unit_assumption": "uV",
+      "poster": "clips/04-1-WL-EMG-20261127-200006/media/poster.jpg",
+      "prediction_csv": "clips/04-1-WL-EMG-20261127-200006/data/predictions.csv.gz",
+      "waveform_plot": "clips/04-1-WL-EMG-20261127-200006/figures/waveforms_full.png",
+      "zoom_plot": "clips/04-1-WL-EMG-20261127-200006/figures/waveforms_zoom.png",
+      "psd_plot": "clips/04-1-WL-EMG-20261127-200006/figures/psd_comparison.png"
+    },
+    {
+      "source_name": "左1正紧WL-EMG 20261127 200016.mat",
+      "clip_dir": "clips/05-1-WL-EMG-20261127-200016",
+      "samples": 20175,
+      "duration_s": 10.0875,
+      "window_starts": [
+        0,
+        7490,
+        12175
+      ],
+      "valid_samples": 19665,
+      "normalization_abs_z_gt_5_fraction": [
+        0.6435192069392813,
+        0.8440644361833953,
+        0.18458488228004957,
+        0.08267657992565056,
+        0.16649318463444857,
+        0.15370508054522924,
+        0.17110285006195786,
+        0.14820322180916976
+      ],
+      "video": "clips/05-1-WL-EMG-20261127-200016/media/emgformer_emg_comparison.mp4",
+      "preprocessing_unit_assumption": "uV",
+      "poster": "clips/05-1-WL-EMG-20261127-200016/media/poster.jpg",
+      "prediction_csv": "clips/05-1-WL-EMG-20261127-200016/data/predictions.csv.gz",
+      "waveform_plot": "clips/05-1-WL-EMG-20261127-200016/figures/waveforms_full.png",
+      "zoom_plot": "clips/05-1-WL-EMG-20261127-200016/figures/waveforms_zoom.png",
+      "psd_plot": "clips/05-1-WL-EMG-20261127-200016/figures/psd_comparison.png"
+    },
+    {
+      "source_name": "左1正松WL-EMG 20261127 200156.mat",
+      "clip_dir": "clips/03-1-WL-EMG-20261127-200156",
+      "samples": 49715,
+      "duration_s": 24.8575,
+      "window_starts": [
+        0,
+        7490,
+        14980,
+        22470,
+        29960,
+        37450,
+        41715
+      ],
+      "valid_samples": 49205,
+      "normalization_abs_z_gt_5_fraction": [
+        0.6352609876294881,
+        0.8339736498038821,
+        0.3588655335411848,
+        0.32913607563109726,
+        0.41633309866237556,
+        0.3812732575681384,
+        0.34735995172483153,
+        0.2677461530725133
+      ],
+      "video": "clips/03-1-WL-EMG-20261127-200156/media/emgformer_emg_comparison.mp4",
+      "preprocessing_unit_assumption": "uV",
+      "poster": "clips/03-1-WL-EMG-20261127-200156/media/poster.jpg",
+      "prediction_csv": "clips/03-1-WL-EMG-20261127-200156/data/predictions.csv.gz",
+      "waveform_plot": "clips/03-1-WL-EMG-20261127-200156/figures/waveforms_full.png",
+      "zoom_plot": "clips/03-1-WL-EMG-20261127-200156/figures/waveforms_zoom.png",
+      "psd_plot": "clips/03-1-WL-EMG-20261127-200156/figures/psd_comparison.png"
+    },
+    {
+      "source_name": "左1反紧WL-EMG 20261127 200405.mat",
+      "clip_dir": "clips/02-1-WL-EMG-20261127-200405",
+      "samples": 58542,
+      "duration_s": 29.271,
+      "window_starts": [
+        0,
+        7490,
+        14980,
+        22470,
+        29960,
+        37450,
+        44940,
+        50542
+      ],
+      "valid_samples": 58032,
+      "normalization_abs_z_gt_5_fraction": [
+        0.466656417614704,
+        0.8357418605445663,
+        0.44612415018277474,
+        0.46756175053807525,
+        0.5389976427180486,
+        0.5128113149533668,
+        0.4033001947319873,
+        0.3141846879163677
+      ],
+      "video": "clips/02-1-WL-EMG-20261127-200405/media/emgformer_emg_comparison.mp4",
+      "preprocessing_unit_assumption": "uV",
+      "poster": "clips/02-1-WL-EMG-20261127-200405/media/poster.jpg",
+      "prediction_csv": "clips/02-1-WL-EMG-20261127-200405/data/predictions.csv.gz",
+      "waveform_plot": "clips/02-1-WL-EMG-20261127-200405/figures/waveforms_full.png",
+      "zoom_plot": "clips/02-1-WL-EMG-20261127-200405/figures/waveforms_zoom.png",
+      "psd_plot": "clips/02-1-WL-EMG-20261127-200405/figures/psd_comparison.png"
+    },
+    {
+      "source_name": "左1反松WL-EMG 20261127 200619.mat",
+      "clip_dir": "clips/01-1-WL-EMG-20261127-200619",
+      "samples": 54759,
+      "duration_s": 27.3795,
+      "window_starts": [
+        0,
+        7490,
+        14980,
+        22470,
+        29960,
+        37450,
+        44940,
+        46759
+      ],
+      "valid_samples": 54249,
+      "normalization_abs_z_gt_5_fraction": [
+        0.1148669625084461,
+        0.8758377618291057,
+        0.3215909713471758,
+        0.4718311145199876,
+        0.6974743877718731,
+        0.7049982651253676,
+        0.4922661115067843,
+        0.6970361036541939
+      ],
+      "video": "clips/01-1-WL-EMG-20261127-200619/media/emgformer_emg_comparison.mp4",
+      "preprocessing_unit_assumption": "uV",
+      "poster": "clips/01-1-WL-EMG-20261127-200619/media/poster.jpg",
+      "prediction_csv": "clips/01-1-WL-EMG-20261127-200619/data/predictions.csv.gz",
+      "waveform_plot": "clips/01-1-WL-EMG-20261127-200619/figures/waveforms_full.png",
+      "zoom_plot": "clips/01-1-WL-EMG-20261127-200619/figures/waveforms_zoom.png",
+      "psd_plot": "clips/01-1-WL-EMG-20261127-200619/figures/psd_comparison.png"
+    },
+    {
+      "source_name": "左2正紧WL-EMG 20261127 200745.mat",
+      "clip_dir": "clips/15-2-WL-EMG-20261127-200745",
+      "samples": 54579,
+      "duration_s": 27.2895,
+      "window_starts": [
+        0,
+        7490,
+        14980,
+        22470,
+        29960,
+        37450,
+        44940,
+        46579
+      ],
+      "valid_samples": 54069,
+      "normalization_abs_z_gt_5_fraction": [
+        0.19844628886568094,
+        0.8698950145660419,
+        0.2364828963520768,
+        0.4117517726598142,
+        0.4722695542241521,
+        0.46596676377361257,
+        0.316238846442771,
+        0.39035160043240075
+      ],
+      "video": "clips/15-2-WL-EMG-20261127-200745/media/emgformer_emg_comparison.mp4",
+      "preprocessing_unit_assumption": "uV",
+      "poster": "clips/15-2-WL-EMG-20261127-200745/media/poster.jpg",
+      "prediction_csv": "clips/15-2-WL-EMG-20261127-200745/data/predictions.csv.gz",
+      "waveform_plot": "clips/15-2-WL-EMG-20261127-200745/figures/waveforms_full.png",
+      "zoom_plot": "clips/15-2-WL-EMG-20261127-200745/figures/waveforms_zoom.png",
+      "psd_plot": "clips/15-2-WL-EMG-20261127-200745/figures/psd_comparison.png"
+    },
+    {
+      "source_name": "左2正松WL-EMG 20261127 200843.mat",
+      "clip_dir": "clips/13-2-WL-EMG-20261127-200843",
+      "samples": 58181,
+      "duration_s": 29.0905,
+      "window_starts": [
+        0,
+        7490,
+        14980,
+        22470,
+        29960,
+        37450,
+        44940,
+        50181
+      ],
+      "valid_samples": 57671,
+      "normalization_abs_z_gt_5_fraction": [
+        0.34968460493975695,
+        0.8350320551382754,
+        0.3635035492686616,
+        0.391897698561386,
+        0.3262061497739812,
+        0.27264914662862444,
+        0.20651071655695158,
+        0.24021587803578487
+      ],
+      "video": "clips/13-2-WL-EMG-20261127-200843/media/emgformer_emg_comparison.mp4",
+      "preprocessing_unit_assumption": "uV",
+      "poster": "clips/13-2-WL-EMG-20261127-200843/media/poster.jpg",
+      "prediction_csv": "clips/13-2-WL-EMG-20261127-200843/data/predictions.csv.gz",
+      "waveform_plot": "clips/13-2-WL-EMG-20261127-200843/figures/waveforms_full.png",
+      "zoom_plot": "clips/13-2-WL-EMG-20261127-200843/figures/waveforms_zoom.png",
+      "psd_plot": "clips/13-2-WL-EMG-20261127-200843/figures/psd_comparison.png"
+    },
+    {
+      "source_name": "左2正松WL-EMG 20261127 200853.mat",
+      "clip_dir": "clips/14-2-WL-EMG-20261127-200853",
+      "samples": 20176,
+      "duration_s": 10.088,
+      "window_starts": [
+        0,
+        7490,
+        12176
+      ],
+      "valid_samples": 19666,
+      "normalization_abs_z_gt_5_fraction": [
+        0.5322660586835845,
+        0.8218675654242664,
+        0.6134516256938938,
+        0.5901070578905631,
+        0.6051744647105471,
+        0.495291435368755,
+        0.3793616177636796,
+        0.4574742268041237
+      ],
+      "video": "clips/14-2-WL-EMG-20261127-200853/media/emgformer_emg_comparison.mp4",
+      "preprocessing_unit_assumption": "uV",
+      "poster": "clips/14-2-WL-EMG-20261127-200853/media/poster.jpg",
+      "prediction_csv": "clips/14-2-WL-EMG-20261127-200853/data/predictions.csv.gz",
+      "waveform_plot": "clips/14-2-WL-EMG-20261127-200853/figures/waveforms_full.png",
+      "zoom_plot": "clips/14-2-WL-EMG-20261127-200853/figures/waveforms_zoom.png",
+      "psd_plot": "clips/14-2-WL-EMG-20261127-200853/figures/psd_comparison.png"
+    },
+    {
+      "source_name": "左2反紧WL-EMG 20261127 201011.mat",
+      "clip_dir": "clips/12-2-WL-EMG-20261127-201011",
+      "samples": 42150,
+      "duration_s": 21.075,
+      "window_starts": [
+        0,
+        7490,
+        14980,
+        22470,
+        29960,
+        34150
+      ],
+      "valid_samples": 41640,
+      "normalization_abs_z_gt_5_fraction": [
+        0.294994068801898,
+        0.8333807829181494,
+        0.35741399762752074,
+        0.5409727164887307,
+        0.558956109134045,
+        0.41677342823250296,
+        0.2711743772241993,
+        0.16102016607354686
+      ],
+      "video": "clips/12-2-WL-EMG-20261127-201011/media/emgformer_emg_comparison.mp4",
+      "preprocessing_unit_assumption": "uV",
+      "poster": "clips/12-2-WL-EMG-20261127-201011/media/poster.jpg",
+      "prediction_csv": "clips/12-2-WL-EMG-20261127-201011/data/predictions.csv.gz",
+      "waveform_plot": "clips/12-2-WL-EMG-20261127-201011/figures/waveforms_full.png",
+      "zoom_plot": "clips/12-2-WL-EMG-20261127-201011/figures/waveforms_zoom.png",
+      "psd_plot": "clips/12-2-WL-EMG-20261127-201011/figures/psd_comparison.png"
+    },
+    {
+      "source_name": "左2反松WL-EMG 20261127 201120.mat",
+      "clip_dir": "clips/06-2-WL-EMG-20261127-201120",
+      "samples": 54759,
+      "duration_s": 27.3795,
+      "window_starts": [
+        0,
+        7490,
+        14980,
+        22470,
+        29960,
+        37450,
+        44940,
+        46759
+      ],
+      "valid_samples": 54249,
+      "normalization_abs_z_gt_5_fraction": [
+        0.29123979619788526,
+        0.8333607260906883,
+        0.5735678153362918,
+        0.5726364615862233,
+        0.5384868240837123,
+        0.5036432367282091,
+        0.4273452765755401,
+        0.19534688361730493
+      ],
+      "video": "clips/06-2-WL-EMG-20261127-201120/media/emgformer_emg_comparison.mp4",
+      "preprocessing_unit_assumption": "uV",
+      "poster": "clips/06-2-WL-EMG-20261127-201120/media/poster.jpg",
+      "prediction_csv": "clips/06-2-WL-EMG-20261127-201120/data/predictions.csv.gz",
+      "waveform_plot": "clips/06-2-WL-EMG-20261127-201120/figures/waveforms_full.png",
+      "zoom_plot": "clips/06-2-WL-EMG-20261127-201120/figures/waveforms_zoom.png",
+      "psd_plot": "clips/06-2-WL-EMG-20261127-201120/figures/psd_comparison.png"
+    },
+    {
+      "source_name": "左2反松WL-EMG 20261127 201130.mat",
+      "clip_dir": "clips/07-2-WL-EMG-20261127-201130",
+      "samples": 20175,
+      "duration_s": 10.0875,
+      "window_starts": [
+        0,
+        7490,
+        12175
+      ],
+      "valid_samples": 19665,
+      "normalization_abs_z_gt_5_fraction": [
+        0.26855018587360596,
+        0.6302354399008674,
+        0.6361833952912019,
+        0.5551425030978935,
+        0.5078562577447335,
+        0.6178438661710037,
+        0.30572490706319705,
+        0.24342007434944238
+      ],
+      "video": "clips/07-2-WL-EMG-20261127-201130/media/emgformer_emg_comparison.mp4",
+      "preprocessing_unit_assumption": "uV",
+      "poster": "clips/07-2-WL-EMG-20261127-201130/media/poster.jpg",
+      "prediction_csv": "clips/07-2-WL-EMG-20261127-201130/data/predictions.csv.gz",
+      "waveform_plot": "clips/07-2-WL-EMG-20261127-201130/figures/waveforms_full.png",
+      "zoom_plot": "clips/07-2-WL-EMG-20261127-201130/figures/waveforms_zoom.png",
+      "psd_plot": "clips/07-2-WL-EMG-20261127-201130/figures/psd_comparison.png"
+    },
+    {
+      "source_name": "左2反松WL-EMG 20261127 201140.mat",
+      "clip_dir": "clips/08-2-WL-EMG-20261127-201140",
+      "samples": 20175,
+      "duration_s": 10.0875,
+      "window_starts": [
+        0,
+        7490,
+        12175
+      ],
+      "valid_samples": 19665,
+      "normalization_abs_z_gt_5_fraction": [
+        0.08798017348203221,
+        0.5196034696406444,
+        0.5319950433705081,
+        0.49724907063197027,
+        0.379727385377943,
+        0.6562081784386617,
+        0.2704832713754647,
+        0.16292441140024783
+      ],
+      "video": "clips/08-2-WL-EMG-20261127-201140/media/emgformer_emg_comparison.mp4",
+      "preprocessing_unit_assumption": "uV",
+      "poster": "clips/08-2-WL-EMG-20261127-201140/media/poster.jpg",
+      "prediction_csv": "clips/08-2-WL-EMG-20261127-201140/data/predictions.csv.gz",
+      "waveform_plot": "clips/08-2-WL-EMG-20261127-201140/figures/waveforms_full.png",
+      "zoom_plot": "clips/08-2-WL-EMG-20261127-201140/figures/waveforms_zoom.png",
+      "psd_plot": "clips/08-2-WL-EMG-20261127-201140/figures/psd_comparison.png"
+    },
+    {
+      "source_name": "左2反松WL-EMG 20261127 201150.mat",
+      "clip_dir": "clips/09-2-WL-EMG-20261127-201150",
+      "samples": 20175,
+      "duration_s": 10.0875,
+      "window_starts": [
+        0,
+        7490,
+        12175
+      ],
+      "valid_samples": 19665,
+      "normalization_abs_z_gt_5_fraction": [
+        0.22676579925650558,
+        0.546270136307311,
+        0.5779429987608427,
+        0.5595539033457249,
+        0.47008674101610903,
+        0.6811400247831475,
+        0.3504337050805452,
+        0.21303593556381661
+      ],
+      "video": "clips/09-2-WL-EMG-20261127-201150/media/emgformer_emg_comparison.mp4",
+      "preprocessing_unit_assumption": "uV",
+      "poster": "clips/09-2-WL-EMG-20261127-201150/media/poster.jpg",
+      "prediction_csv": "clips/09-2-WL-EMG-20261127-201150/data/predictions.csv.gz",
+      "waveform_plot": "clips/09-2-WL-EMG-20261127-201150/figures/waveforms_full.png",
+      "zoom_plot": "clips/09-2-WL-EMG-20261127-201150/figures/waveforms_zoom.png",
+      "psd_plot": "clips/09-2-WL-EMG-20261127-201150/figures/psd_comparison.png"
+    },
+    {
+      "source_name": "左2反松WL-EMG 20261127 201200.mat",
+      "clip_dir": "clips/10-2-WL-EMG-20261127-201200",
+      "samples": 20175,
+      "duration_s": 10.0875,
+      "window_starts": [
+        0,
+        7490,
+        12175
+      ],
+      "valid_samples": 19665,
+      "normalization_abs_z_gt_5_fraction": [
+        0.09576208178438662,
+        0.9538537794299876,
+        0.4511028500619579,
+        0.5367038413878562,
+        0.4620074349442379,
+        0.6129368029739777,
+        0.3618339529120198,
+        0.09442379182156134
+      ],
+      "video": "clips/10-2-WL-EMG-20261127-201200/media/emgformer_emg_comparison.mp4",
+      "preprocessing_unit_assumption": "uV",
+      "poster": "clips/10-2-WL-EMG-20261127-201200/media/poster.jpg",
+      "prediction_csv": "clips/10-2-WL-EMG-20261127-201200/data/predictions.csv.gz",
+      "waveform_plot": "clips/10-2-WL-EMG-20261127-201200/figures/waveforms_full.png",
+      "zoom_plot": "clips/10-2-WL-EMG-20261127-201200/figures/waveforms_zoom.png",
+      "psd_plot": "clips/10-2-WL-EMG-20261127-201200/figures/psd_comparison.png"
+    },
+    {
+      "source_name": "左2反松WL-EMG 20261127 201210.mat",
+      "clip_dir": "clips/11-2-WL-EMG-20261127-201210",
+      "samples": 20175,
+      "duration_s": 10.0875,
+      "window_starts": [
+        0,
+        7490,
+        12175
+      ],
+      "valid_samples": 19665,
+      "normalization_abs_z_gt_5_fraction": [
+        0.11811648079306072,
+        0.6160594795539034,
+        0.5055762081784386,
+        0.5423048327137546,
+        0.4758364312267658,
+        0.5834448574969021,
+        0.36773234200743493,
+        0.07370508054522924
+      ],
+      "video": "clips/11-2-WL-EMG-20261127-201210/media/emgformer_emg_comparison.mp4",
+      "preprocessing_unit_assumption": "uV",
+      "poster": "clips/11-2-WL-EMG-20261127-201210/media/poster.jpg",
+      "prediction_csv": "clips/11-2-WL-EMG-20261127-201210/data/predictions.csv.gz",
+      "waveform_plot": "clips/11-2-WL-EMG-20261127-201210/figures/waveforms_full.png",
+      "zoom_plot": "clips/11-2-WL-EMG-20261127-201210/figures/waveforms_zoom.png",
+      "psd_plot": "clips/11-2-WL-EMG-20261127-201210/figures/psd_comparison.png"
+    }
+  ],
+  "source_files_count": 15,
+  "normalization_abs_z_gt_5_fraction_median": 0.44861350012236634,
+  "normalization_abs_z_gt_5_fraction_mean": 0.43701023469043915,
+  "note": "Exploratory, unlabeled predictions; EMG units and electrode mapping are unverified."
+}

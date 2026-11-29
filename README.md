@@ -38,3 +38,7 @@ EgoEMG-authored demo recordings and annotations are licensed under CC BY-NC 4.0.
 ## Custom left-hand recording (2026-11-26)
 
 [Open the complete prediction video and waveform comparisons](https://lixiaoxuan2001.github.io/egoemg-demo-report/custom-left-20261126/). This separate experiment uses a user-recorded 20.172 s, 8-channel left-wrist EMG stream, with no ground-truth pose labels. Predictions, MP4 video, plots, provenance, and reproducibility scripts are included; raw EMG and checkpoints are not published. See [experiment notes](custom-left-20261126/README.md), including the unit/channel assumptions and window-boundary discontinuities.
+
+## 自采左手 EMG（2026-11-27）
+
+[浏览 15 个逐片段同步视频、EMG 处理前后波形及探索性姿态推理](custom-left-20261127/)。原始 MAT 与完整 EMG 数组未公开；单位/通道映射待核实，无真值准确率。
