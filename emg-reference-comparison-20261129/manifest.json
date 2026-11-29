@@ -2,12 +2,58 @@
   "duration_s": 8,
   "nominal_sample_rate_hz": 2000,
   "channels": 8,
-  "collected_unit_assumption": "rawdata_save is µV per vendor documentation; not independently calibrated",
+  "collected_unit": "rawdata_save values retained unchanged; physical unit and gain not independently verified",
   "collected_sample_rate_assumption": "2000 Hz; legacy MAT exports contain no fs_hz field",
+  "collected_channel_alignment": {
+    "method": "all eight channels use the same row-index slice and common nominal 2000 Hz time axis",
+    "per_channel_time_shift_applied": false,
+    "hardware_channel_synchronization_verified": false,
+    "source_timestamp_fields": []
+  },
+  "collected_selection": {
+    "method": "maximize clipped mean log multi-channel 100 ms RMS ratio over an 8-second sliding window",
+    "window_step_s": 0.25,
+    "single_transient_robustness": "pooled activity capped at the full-recording 95th percentile"
+  },
+  "collected_window_diagnostics": [
+    {
+      "recording_id": "A",
+      "channel_envelope_peak_times_s": [
+        5.85,
+        5.85,
+        6.05,
+        5.85,
+        5.85,
+        5.85,
+        5.85,
+        5.85
+      ],
+      "channel_envelope_peak_spread_s": 0.2,
+      "median_pairwise_log_envelope_correlation": 0.9934026614286153
+    },
+    {
+      "recording_id": "B",
+      "channel_envelope_peak_times_s": [
+        5.55,
+        7.55,
+        7.55,
+        7.55,
+        7.55,
+        7.55,
+        7.55,
+        7.55
+      ],
+      "channel_envelope_peak_spread_s": 2.0,
+      "median_pairwise_log_envelope_correlation": 0.986041295778745
+    }
+  ],
   "official_session_id": "sess_20261016_161026",
   "official_hand": "left",
-  "official_start_sample": 4000,
-  "official_start_time_s": 2.00004,
+  "official_start_sample": 492000,
+  "official_start_time_s": 246.004818,
+  "official_selection_method": "highest clipped mean 100 ms filtered-EMG activity among continuous valid active labeled 8-second windows",
+  "official_selection_score": 1.6082729709053396,
+  "official_active_bin_fraction": 0.9875,
   "official_timestamp_median_interval_us": 500.0,
   "official_annotation": {
     "gesture_class": "Hand-Object/1-椰树牌椰汁",

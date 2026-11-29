@@ -1,33 +1,33 @@
 source_id,variant,channel,unit,rms,peak_abs,n_samples,duration_s,source_start_sample
-A,collected_raw,1,mV assumed from µV,0.065660102,0.89950629,16000,8,19379
-A,collected_raw,2,mV assumed from µV,2.9721986,58.827815,16000,8,19379
-A,collected_raw,3,mV assumed from µV,0.58052957,14.093538,16000,8,19379
-A,collected_raw,4,mV assumed from µV,1.0748407,25.320521,16000,8,19379
-A,collected_raw,5,mV assumed from µV,2.1408713,44.700157,16000,8,19379
-A,collected_raw,6,mV assumed from µV,1.5725981,27.593157,16000,8,19379
-A,collected_raw,7,mV assumed from µV,0.96594037,17.678978,16000,8,19379
-A,collected_raw,8,mV assumed from µV,2.5254921,52.9419,16000,8,19379
-B,collected_raw,1,mV assumed from µV,0.48797685,6.4443571,16000,8,21271
-B,collected_raw,2,mV assumed from µV,1.3238618,16.010883,16000,8,21271
-B,collected_raw,3,mV assumed from µV,0.88868505,11.260181,16000,8,21271
-B,collected_raw,4,mV assumed from µV,0.60799406,7.4998235,16000,8,21271
-B,collected_raw,5,mV assumed from µV,0.73068952,9.5041134,16000,8,21271
-B,collected_raw,6,mV assumed from µV,0.66809226,8.865405,16000,8,21271
-B,collected_raw,7,mV assumed from µV,0.51403736,6.7598881,16000,8,21271
-B,collected_raw,8,mV assumed from µV,0.51487824,6.8021279,16000,8,21271
-official,official_raw,1,mV,0.041157778,0.045909002,16000,8,4000
-official,official_raw,2,mV,0.044658451,0.049906,16000,8,4000
-official,official_raw,3,mV,0.053299058,0.063749,16000,8,4000
-official,official_raw,4,mV,0.065357807,0.071707003,16000,8,4000
-official,official_raw,5,mV,0.067061137,0.070541002,16000,8,4000
-official,official_raw,6,mV,0.047097401,0.052904002,16000,8,4000
-official,official_raw,7,mV,0.056638335,0.067878999,16000,8,4000
-official,official_raw,8,mV,0.045949042,0.059916005,16000,8,4000
-official,official_filtered,1,mV,0.00042692128,0.0031932306,16000,8,4000
-official,official_filtered,2,mV,0.00037792148,0.0022819494,16000,8,4000
-official,official_filtered,3,mV,0.00019956134,0.0015046704,16000,8,4000
-official,official_filtered,4,mV,0.00022081599,0.0033584975,16000,8,4000
-official,official_filtered,5,mV,0.00026061159,0.0043548094,16000,8,4000
-official,official_filtered,6,mV,0.00023486869,0.0020904974,16000,8,4000
-official,official_filtered,7,mV,0.00029817743,0.0019264136,16000,8,4000
-official,official_filtered,8,mV,0.00038456631,0.0024165069,16000,8,4000
+A,collected_raw,1,rawdata value (unit unknown),65.659381,899.50629,16000,8,22400
+A,collected_raw,2,rawdata value (unit unknown),2972.1983,58827.815,16000,8,22400
+A,collected_raw,3,rawdata value (unit unknown),580.53577,14093.538,16000,8,22400
+A,collected_raw,4,rawdata value (unit unknown),1074.8461,25320.521,16000,8,22400
+A,collected_raw,5,rawdata value (unit unknown),2140.8696,44700.157,16000,8,22400
+A,collected_raw,6,rawdata value (unit unknown),1572.6094,27593.157,16000,8,22400
+A,collected_raw,7,rawdata value (unit unknown),965.9294,17678.978,16000,8,22400
+A,collected_raw,8,rawdata value (unit unknown),2525.4842,52941.9,16000,8,22400
+B,collected_raw,1,rawdata value (unit unknown),518.31299,6444.3571,16000,8,23200
+B,collected_raw,2,rawdata value (unit unknown),1823.6576,44559.325,16000,8,23200
+B,collected_raw,3,rawdata value (unit unknown),1373.8382,25411.026,16000,8,23200
+B,collected_raw,4,rawdata value (unit unknown),1141.2734,25208.784,16000,8,23200
+B,collected_raw,5,rawdata value (unit unknown),1209.3812,23616.192,16000,8,23200
+B,collected_raw,6,rawdata value (unit unknown),1091.4844,21689.652,16000,8,23200
+B,collected_raw,7,rawdata value (unit unknown),903.71833,18140.154,16000,8,23200
+B,collected_raw,8,rawdata value (unit unknown),828.73124,16825.49,16000,8,23200
+official,official_raw,1,mV,0.041180794,0.051913001,16000,8,492000
+official,official_raw,2,mV,0.045397483,0.053297002,16000,8,492000
+official,official_raw,3,mV,0.048121584,0.057243004,16000,8,492000
+official,official_raw,4,mV,0.063418618,0.071067005,16000,8,492000
+official,official_raw,5,mV,0.066936898,0.072056003,16000,8,492000
+official,official_raw,6,mV,0.046222889,0.051675003,16000,8,492000
+official,official_raw,7,mV,0.056358618,0.066624001,16000,8,492000
+official,official_raw,8,mV,0.04728399,0.059409004,16000,8,492000
+official,official_filtered,1,mV,0.0013736163,0.01317938,16000,8,492000
+official,official_filtered,2,mV,0.00081658869,0.0043182098,16000,8,492000
+official,official_filtered,3,mV,0.00041544258,0.0023019249,16000,8,492000
+official,official_filtered,4,mV,0.00063441373,0.0045148521,16000,8,492000
+official,official_filtered,5,mV,0.00067835945,0.0044922652,16000,8,492000
+official,official_filtered,6,mV,0.00025526517,0.0015877082,16000,8,492000
+official,official_filtered,7,mV,0.00022987716,0.001601333,16000,8,492000
+official,official_filtered,8,mV,0.00032118423,0.0027407003,16000,8,492000

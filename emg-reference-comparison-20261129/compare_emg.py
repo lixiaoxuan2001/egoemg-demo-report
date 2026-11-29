@@ -17,6 +17,8 @@ from scipy.io import loadmat
 FS_USER = 2000
 DURATION_S = 8
 CHANNELS = 8
+ENVELOPE_BIN_S = 0.1
+WINDOW_STEP_S = 0.25
 
 
 def read_mat(path: Path) -> np.ndarray:
@@ -32,6 +34,53 @@ def memmap_array(session_dir: Path, spec: dict) -> np.ndarray:
         session_dir / spec["path"], mode="r", dtype=spec["dtype"],
         shape=tuple(spec["shape"]),
     )
+
+
+def channel_activity_envelope(values: np.ndarray, fs: int) -> np.ndarray:
+    bin_samples = int(round(fs * ENVELOPE_BIN_S))
+    usable = len(values) // bin_samples * bin_samples
+    frames = values[:usable].reshape(-1, bin_samples, CHANNELS)
+    centered = frames - np.mean(frames, axis=1, keepdims=True)
+    return np.sqrt(np.mean(centered ** 2, axis=1))
+
+
+def activity_envelope(values: np.ndarray, fs: int) -> np.ndarray:
+    envelope = channel_activity_envelope(values, fs)
+    baseline = np.maximum(np.percentile(envelope, 20, axis=0), np.finfo(float).eps)
+    return np.mean(np.log1p(envelope / baseline), axis=1)
+
+
+def select_active_window(values: np.ndarray, fs: int, length: int) -> dict:
+    pooled = activity_envelope(values, fs)
+    width = int(round(DURATION_S / ENVELOPE_BIN_S))
+    step = max(1, int(round(WINDOW_STEP_S / ENVELOPE_BIN_S)))
+    cap = float(np.percentile(pooled, 95))
+    threshold = float(np.percentile(pooled, 70))
+    starts = range(0, len(pooled) - width + 1, step)
+    candidates = []
+    for frame_start in starts:
+        window = pooled[frame_start:frame_start + width]
+        score = float(np.mean(np.minimum(window, cap)))
+        occupancy = float(np.mean(window > threshold))
+        candidates.append((score, occupancy, frame_start))
+    if not candidates:
+        raise ValueError("Recording is shorter than an 8-second analysis window")
+    score, occupancy, frame_start = max(candidates)
+    start = int(round(frame_start * ENVELOPE_BIN_S * fs))
+    start = min(start, len(values) - length)
+    channel_envelope = channel_activity_envelope(values[start:start + length], fs)
+    peak_bins = np.argmax(channel_envelope, axis=0)
+    peak_times = np.round(peak_bins * ENVELOPE_BIN_S + ENVELOPE_BIN_S / 2, 2).tolist()
+    correlations = np.corrcoef(np.log1p(channel_envelope), rowvar=False)
+    pairwise = correlations[np.triu_indices(CHANNELS, 1)]
+    return {
+        "start_sample": start,
+        "score": score,
+        "active_bin_fraction": occupancy,
+        "channel_envelope_peak_times_s": [float(value) for value in peak_times],
+        "channel_envelope_peak_spread_s": round(float(np.ptp(peak_times)), 2),
+        "median_pairwise_log_envelope_correlation": float(np.median(pairwise)),
+    }
 
 
 def official_window(root: Path, session_id: str, length: int):
@@ -62,7 +111,11 @@ def official_window(root: Path, session_id: str, length: int):
     n = len(raw)
     margin = 2 * fs
     step = fs // 2
-    selected = None
+    candidates = []
+    envelope = activity_envelope(np.asarray(filtered), fs)
+    envelope_width = int(round(DURATION_S / ENVELOPE_BIN_S))
+    envelope_cap = float(np.percentile(envelope, 95))
+    envelope_threshold = float(np.percentile(envelope, 70))
     for start in range(margin, n - length - margin + 1, step):
         sl = slice(start, start + length)
         if not emg_valid[sl].all() or not label_valid[sl].all() or not gesture_active[sl].all():
@@ -77,12 +130,18 @@ def official_window(root: Path, session_id: str, length: int):
         diffs = np.diff(timestamps[sl])
         if len(diffs) != length - 1 or np.median(diffs) not in range(400, 601) or np.max(diffs) > 1000:
             continue
-        selected = start, int(ids[0]), float(np.median(diffs))
-        break
-    if selected is None:
+        frame_start = int(round(start / fs / ENVELOPE_BIN_S))
+        frame_stop = frame_start + envelope_width
+        if frame_stop > len(envelope):
+            continue
+        frame_activity = envelope[frame_start:frame_stop]
+        score = float(np.mean(np.minimum(frame_activity, envelope_cap)))
+        occupancy = float(np.mean(frame_activity > envelope_threshold))
+        candidates.append((score, occupancy, start, int(ids[0]), float(np.median(diffs))))
+    if not candidates:
         raise ValueError("No 8-second official window has continuous valid EMG and labels")
 
-    start, class_id, dt_us = selected
+    score, occupancy, start, class_id, dt_us = max(candidates)
     stop = start + length
     labels = dataset["gesture_classes"]
     class_name = labels[class_id] if class_id < len(labels) else str(class_id)
@@ -98,16 +157,18 @@ def official_window(root: Path, session_id: str, length: int):
         "start_sample": start,
         "start_time_s": float((timestamps[start] - timestamps[0]) / 1_000_000),
         "median_dt_us": dt_us,
+        "selection_score": score,
+        "active_bin_fraction": occupancy,
         "filter": hand["filter"],
         "session_id": session_id,
     }
 
 
-def plot_comparison(recording_id: str, user_label: str, user_mv: np.ndarray,
+def plot_comparison(recording_id: str, user_label: str, user_values: np.ndarray,
                     official: dict, out: Path) -> None:
     official_raw = official["raw"]
     official_filtered = official["filtered"]
-    t = np.arange(len(user_mv), dtype=np.float64) / FS_USER
+    t = np.arange(len(user_values), dtype=np.float64) / FS_USER
     full_label = official["class_name"]
     if not full_label.isascii():
         left, _, right = full_label.partition("/")
@@ -115,9 +176,9 @@ def plot_comparison(recording_id: str, user_label: str, user_mv: np.ndarray,
     else:
         short_label = full_label
     columns = [
-        (user_mv, "Collected raw (mV, assumed)", "#198577"),
-        (official_raw, "Official raw (mV)", "#557a9e"),
-        (official_filtered, "Official filtered (mV)", "#c36b4d"),
+        (user_values, "Collected raw (native unit unknown)", "rawdata value", "#198577"),
+        (official_raw, "Official raw", "mV", "#557a9e"),
+        (official_filtered, "Official filtered", "mV", "#c36b4d"),
     ]
     fig = plt.figure(figsize=(18, 16), layout="constrained")
     grid = GridSpec(9, 3, figure=fig, height_ratios=[1] * 8 + [0.38], hspace=0.12, wspace=0.16)
@@ -125,7 +186,7 @@ def plot_comparison(recording_id: str, user_label: str, user_mv: np.ndarray,
     label_ax = fig.add_subplot(grid[8, :])
 
     for ch in range(CHANNELS):
-        for col, (values, title, color) in enumerate(columns):
+        for col, (values, title, unit, color) in enumerate(columns):
             ax = axes[ch][col]
             ax.plot(t, values[:, ch], color=color, linewidth=0.35, rasterized=True)
             limit = max(float(np.max(np.abs(values[:, ch]))) * 1.05, 1e-8)
@@ -133,7 +194,7 @@ def plot_comparison(recording_id: str, user_label: str, user_mv: np.ndarray,
             ax.grid(alpha=0.16, linewidth=0.45)
             ax.spines[["top", "right"]].set_visible(False)
             if col == 0:
-                ax.set_ylabel(f"CH {ch + 1}\n(mV)")
+                ax.set_ylabel(f"CH {ch + 1}\n({unit})")
             if ch == 0:
                 ax.set_title(title, fontsize=11)
             if ch == CHANNELS - 1:
@@ -155,7 +216,7 @@ def plot_comparison(recording_id: str, user_label: str, user_mv: np.ndarray,
     label_ax.spines[["top", "right", "left"]].set_visible(False)
     fig.suptitle(
         f"{recording_id}: {user_label} vs official left-hand EMG\n"
-        f"8 seconds · official label: {short_label} · independent scales and recordings",
+        f"Each signal: 8 seconds · official label: {short_label} · independent scales",
         fontsize=14,
     )
     fig.savefig(out, dpi=150)
@@ -186,11 +247,10 @@ def main() -> None:
         values = read_mat(path)
         if len(values) < length:
             raise ValueError(f"Recording shorter than 8 seconds: {path.name}")
-        start = (len(values) - length) // 2
-        # These legacy MAT exports omit fs_hz/unit; use the acquisition project's
-        # nominal 2 kHz and vendor-documented microvolt convention, both unverified.
-        values_mv = values[start:start + length] / 1000.0
-        recordings.append((recording_id, label, values_mv, start))
+        selected = select_active_window(values, FS_USER, length)
+        start = selected["start_sample"]
+        selected_values = values[start:start + length]
+        recordings.append((recording_id, label, selected_values, selected))
 
     out.mkdir(parents=True)
     metrics_path = out / "summary.csv"
@@ -200,16 +260,17 @@ def main() -> None:
                   "n_samples", "duration_s", "source_start_sample"]
         writer = csv.DictWriter(stream, fieldnames=fields, lineterminator="\n")
         writer.writeheader()
-        sources = [(rid, "collected_raw", data, start) for rid, _, data, start in recordings]
+        sources = [(rid, "collected_raw", data, selection["start_sample"], "rawdata value (unit unknown)")
+                   for rid, _, data, selection in recordings]
         sources += [
-            ("official", "official_raw", official["raw"], official["start_sample"]),
-            ("official", "official_filtered", official["filtered"], official["start_sample"]),
+            ("official", "official_raw", official["raw"], official["start_sample"], "mV"),
+            ("official", "official_filtered", official["filtered"], official["start_sample"], "mV"),
         ]
-        for source_id, variant, data, start in sources:
+        for source_id, variant, data, start, unit in sources:
             for ch in range(CHANNELS):
                 row = {
                     "source_id": source_id, "variant": variant, "channel": ch + 1,
-                    "unit": "mV assumed from µV" if source_id in ("A", "B") else "mV",
+                    "unit": unit,
                     "rms": f"{np.sqrt(np.mean(data[:, ch] ** 2)):.8g}",
                     "peak_abs": f"{np.max(np.abs(data[:, ch])):.8g}",
                     "n_samples": len(data), "duration_s": DURATION_S,
@@ -218,9 +279,9 @@ def main() -> None:
                 summary_rows.append(row)
                 writer.writerow(row)
 
-    for recording_id, label, values_mv, _ in recordings:
+    for recording_id, label, values, _ in recordings:
         plot_comparison(
-            recording_id, label, values_mv, official,
+            recording_id, label, values, official,
             out / f"comparison_{recording_id}.png",
         )
 
@@ -228,12 +289,35 @@ def main() -> None:
         "duration_s": DURATION_S,
         "nominal_sample_rate_hz": FS_USER,
         "channels": CHANNELS,
-        "collected_unit_assumption": "rawdata_save is µV per vendor documentation; not independently calibrated",
+        "collected_unit": "rawdata_save values retained unchanged; physical unit and gain not independently verified",
         "collected_sample_rate_assumption": "2000 Hz; legacy MAT exports contain no fs_hz field",
+        "collected_channel_alignment": {
+            "method": "all eight channels use the same row-index slice and common nominal 2000 Hz time axis",
+            "per_channel_time_shift_applied": False,
+            "hardware_channel_synchronization_verified": False,
+            "source_timestamp_fields": [],
+        },
+        "collected_selection": {
+            "method": "maximize clipped mean log multi-channel 100 ms RMS ratio over an 8-second sliding window",
+            "window_step_s": WINDOW_STEP_S,
+            "single_transient_robustness": "pooled activity capped at the full-recording 95th percentile",
+        },
+        "collected_window_diagnostics": [
+            {
+                "recording_id": rid,
+                "channel_envelope_peak_times_s": selection["channel_envelope_peak_times_s"],
+                "channel_envelope_peak_spread_s": selection["channel_envelope_peak_spread_s"],
+                "median_pairwise_log_envelope_correlation": selection["median_pairwise_log_envelope_correlation"],
+            }
+            for rid, _, _, selection in recordings
+        ],
         "official_session_id": official["session_id"],
         "official_hand": "left",
         "official_start_sample": official["start_sample"],
         "official_start_time_s": official["start_time_s"],
+        "official_selection_method": "highest clipped mean 100 ms filtered-EMG activity among continuous valid active labeled 8-second windows",
+        "official_selection_score": official["selection_score"],
+        "official_active_bin_fraction": official["active_bin_fraction"],
         "official_timestamp_median_interval_us": official["median_dt_us"],
         "official_annotation": {
             "gesture_class": official["class_name"],
@@ -261,20 +345,32 @@ def main() -> None:
     rms_table = "\n".join([
         "| Signal | Median RMS across 8 channels |",
         "|---|---:|",
-        f"| Recording A (assumed mV) | {rms_a:.6g} |",
-        f"| Recording B (assumed mV) | {rms_b:.6g} |",
+        f"| Recording A (rawdata value; unit unknown) | {rms_a:.6g} |",
+        f"| Recording B (rawdata value; unit unknown) | {rms_b:.6g} |",
         f"| Official raw (mV) | {rms_official_raw:.6g} |",
         f"| Official filtered (mV) | {rms_official_filtered:.6g} |",
+    ])
+    timing_table = "\n".join([
+        "| Clip | 100 ms RMS envelope peak-time range (s) | Peak spread (s) | Median pairwise log-envelope correlation |",
+        "|---|---:|---:|---:|",
+        *[
+            f"| Recording {rid} | "
+            f"{min(selection['channel_envelope_peak_times_s']):.2f}–"
+            f"{max(selection['channel_envelope_peak_times_s']):.2f} | "
+            f"{selection['channel_envelope_peak_spread_s']:.2f} | "
+            f"{selection['median_pairwise_log_envelope_correlation']:.3f} |"
+            for rid, _, _, selection in recordings
+        ],
     ])
 
     report = f"""# Two 8-second EMG comparisons
 
-This report compares two user-collected 8-second clips with the same labeled official left-hand EgoEMG reference window. Each plot shows eight channels for collected raw EMG, official raw EMG, and official filtered EMG, plus the official gesture-active annotation. Y-axis scales are independent for each signal panel.
+This report compares two user-collected 8-second clips with the same labeled official left-hand EgoEMG reference window. Each collected clip, official raw signal, and official filtered signal is independently 8 seconds. Each plot shows all eight channels and the official gesture-active annotation. Y-axis scales are independent for each signal panel.
 
 ## Selected data
 
-- Recording A: left-1 reverse loose; centered 8-second window from its source MAT.
-- Recording B: left-1 reverse tight; centered 8-second window from its source MAT.
+- Recording A: left-1 reverse loose; selected 8-second window begins at sample {recordings[0][3]['start_sample']} ({recordings[0][3]['start_sample'] / FS_USER:.3f} s in its source MAT).
+- Recording B: left-1 reverse tight; selected 8-second window begins at sample {recordings[1][3]['start_sample']} ({recordings[1][3]['start_sample'] / FS_USER:.3f} s in its source MAT).
 - Official reference: `{official['session_id']}`, left hand, samples `{official['start_sample']}`–`{official['start_sample'] + length}` ({official['start_time_s']:.3f} s relative to the session start).
 - Official gesture label: `{official['class_name']}`; `emg_valid` and `{official['label_key']}` are valid for 100% of this clip.
 
@@ -288,25 +384,37 @@ Per-channel RMS and peak amplitude are in [`summary.csv`](summary.csv). Selectio
 
 ## Summary
 
-Median RMS across the eight channels (collected values converted assuming µV):
+Median RMS across the eight channels (native collected values and official mV are intentionally not cross-compared):
 
 {rms_table}
 
-These RMS values are descriptive only. The collected MAT unit and gain are not confirmed, so absolute amplitude comparisons with official mV values are not calibrated.
+These RMS values are descriptive only. Collected and official values have different unit certainty and must not be interpreted as calibrated absolute-amplitude comparisons.
+
+## Channel activity timing diagnostic
+
+{timing_table}
+
+Peak times describe each channel's 100 ms RMS envelope within the selected window, not sample-accurate onset times. Correlated envelopes can reflect shared muscle activity or common motion/electrode artifact. Because the legacy MAT files have no per-channel timestamps, these values do not verify hardware synchronization.
 
 ## Method and limitations
 
-- All windows are 8 seconds at nominal 2000 Hz. User MAT files provide `rawdata_save[N,8]` but omit sampling-rate and unit metadata. The 2 kHz rate follows the acquisition project's nominal rate; µV is the vendor-documented unit. Neither assumption was independently calibrated for these legacy exports. Collected values are converted from assumed µV to mV for display. Per-panel y-axis scales are independent, so the waveform panels compare morphology rather than calibrated amplitude.
-- Official `emg_raw` and `emg_filtered` are the published 8-channel mV arrays. The selected official window requires continuous timestamps, one segment, `emg_valid`, active gesture, finite joint angles, and a valid joint-angle label.
-- The user recordings and official session are independent and not time-synchronized. Plots use separate columns and relative time; they do not claim sample-by-sample alignment or channel electrode equivalence.
+- All windows are individually 8 seconds at nominal 2000 Hz. The collected MAT files provide `rawdata_save[N,8]` and `accV`, but omit sample-rate, per-channel timestamps, and unit fields. The acquisition project documents a nominal 2 kHz rate and a vendor µV convention; the physical gain/unit scale is not independently calibrated. Collected samples are retained unchanged and shown as rawdata values of unknown physical unit.
+- Collected windows are selected by the highest clipped mean log multi-channel 100 ms RMS ratio across sliding 8-second windows. This favors sustained activity across the window and caps the pooled envelope at its full-recording 95th percentile so one extreme transient cannot dominate. All eight channels use the same selected row-index slice; no channel-specific shifts are applied.
+- Official `emg_raw` and `emg_filtered` are the published 8-channel mV arrays. The official window is selected for stronger filtered activity among 8-second windows with continuous timestamps, one segment, `emg_valid`, active gesture, finite joint angles, and a valid joint-angle label. Raw, filtered, and labels share that exact sample interval.
+- The plotted common sample axis verifies software slicing only. Legacy collected files do not contain per-channel timestamps, so hardware-level synchronization cannot be independently verified. The user recordings and official session are independent and not time-synchronized; there is no sample-by-sample alignment or electrode-equivalence claim.
 - The filename-derived loose/tight labels are descriptive metadata, not independent ground-truth annotations. Official gesture labels are shown only for the official reference.
 - No raw MAT files or per-sample signal arrays are included in this report; only plots and per-channel summary statistics are generated.
 """
     (out / "README.md").write_text(report, encoding="utf-8")
     print(json.dumps({"output": str(out), "official_label": official["class_name"],
                       "official_start_sample": official["start_sample"],
-                      "recordings": [{"id": rid, "start_sample": start, "n_samples": length}
-                                     for rid, _, _, start in recordings]}, ensure_ascii=False))
+                      "recordings": [{"id": rid, "start_sample": selection["start_sample"],
+                                      "n_samples": length, "selection_score": selection["score"],
+                                      "active_bin_fraction": selection["active_bin_fraction"],
+                                      "channel_envelope_peak_times_s": selection["channel_envelope_peak_times_s"],
+                                      "channel_envelope_peak_spread_s": selection["channel_envelope_peak_spread_s"],
+                                      "median_pairwise_log_envelope_correlation": selection["median_pairwise_log_envelope_correlation"]}
+                                     for rid, _, _, selection in recordings]}, ensure_ascii=False))
 
 
 if __name__ == "__main__":
